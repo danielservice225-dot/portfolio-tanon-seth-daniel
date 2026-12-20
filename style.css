@@ -111,7 +111,7 @@ button{font:inherit}
 .project-art.ivoire{background:radial-gradient(ellipse at 50% 44%,#fff7e8 0%,#f5ead4 55%,#e7d5b6 100%)}
 .ivoire-brand-lockup{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px}
 .ivoire-brand-icon{width:88px;height:88px;display:grid;place-items:center;border-radius:15px;background:#f28b24;border:2px solid #713b19;border-bottom-width:6px;box-shadow:0 14px 34px #713b1930}
-.ivoire-brand-icon .material-symbols-outlined{font-family:"Material Symbols Outlined";font-size:48px;color:#fff}
+.ivoire-brand-icon svg{width:48px;height:48px;stroke-width:1.6;color:#fff}
 .ivoire-brand-name{font-family:Manrope,sans-serif;font-size:clamp(32px,4vw,48px);font-weight:600;line-height:1;color:#243b32;letter-spacing:-.045em}
 .ivoire-brand-name strong{color:#e87822}.ivoire-brand-lockup small{font-size:9px;font-weight:700;letter-spacing:.2em;color:#52665c}
 .daniel-aura-art{background:radial-gradient(ellipse at 50% 42%,rgba(158,143,255,.26),transparent 54%),linear-gradient(145deg,#17152d,#101b32)}
@@ -239,7 +239,7 @@ footer>span,footer>a:last-child{font-size:10px}footer>a:last-child{display:flex;
 .boot-skip{min-height:42px;padding:0 14px;border:1px solid rgba(140,235,209,.3);border-radius:10px;background:rgba(140,235,209,.08);color:#d9fff2;font-size:9px;font-weight:800;letter-spacing:.1em;cursor:pointer;transition:background .2s ease,border-color .2s ease}
 .boot-skip:hover{border-color:#8cebd1;background:rgba(140,235,209,.16)}
 .boot-skip span{margin-left:8px;color:#8cebd1}
-.boot-screen.is-exiting{pointer-events:none;animation:bootScreenOut .55s cubic-bezier(.7,0,.84,0) forwards}
+.boot-screen.is-exiting{display:grid;pointer-events:none;animation:bootScreenOut .55s cubic-bezier(.7,0,.84,0) forwards}
 .lpelia-art{background:radial-gradient(ellipse at 50% 42%,rgba(64,211,185,.19),transparent 58%),linear-gradient(145deg,#102b39,#10192a)}
 .lpelia-showcase{position:relative;width:min(78%,340px);padding:24px 20px 19px;border:1px solid rgba(157,232,218,.3);border-radius:18px;background:linear-gradient(150deg,rgba(13,37,49,.94),rgba(8,19,34,.96));box-shadow:0 24px 60px #0006;transform:rotate(-2deg);transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
 .project-card:hover .lpelia-showcase{transform:rotate(0) translateY(-5px);box-shadow:0 30px 65px #0007}
