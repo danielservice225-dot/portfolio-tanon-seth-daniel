@@ -130,3 +130,30 @@
 
 /* Icônes d'interface : SVG Lucide, aucun emoji ni glyphe décoratif utilisé comme icône */
 .tag-icon svg{width:17px;height:17px;stroke-width:2.1}.skill-symbol svg{width:23px;height:23px;stroke-width:1.9}.spark svg{width:21px;height:21px}.christmas-star svg,.closing-snow svg,.closing-stars svg{width:28px;height:28px;stroke-width:1.6}.button svg,.text-link svg,.nav-contact svg,.contact-links i svg,footer>a:last-child svg{width:15px;height:15px;vertical-align:middle;stroke-width:2}.strip-separator svg{width:7px;height:7px;fill:currentColor;stroke-width:0}.footer-mark{display:grid;place-items:center;font:800 13px Manrope,sans-serif;letter-spacing:-.08em}.footer-mark:after{content:"";position:absolute;inset:5px;border:1px solid #246bfd35;border-radius:7px;pointer-events:none}
+
+/* EXPERIENCE PREMIUM — profondeur, rythme et micro-interactions */
+.scroll-progress{position:fixed;z-index:100;top:0;left:0;width:100%;height:3px;background:transparent;pointer-events:none}
+.scroll-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#246bfd,#43c6ac,#e0b95b);box-shadow:0 0 12px #246bfd70;transform-origin:left}
+.hero-copy .eyebrow{animation:premiumRise .8s .12s both}
+.hero-copy h1{animation:premiumRise .9s .22s both}
+.hero-copy .hero-description{animation:premiumRise .9s .38s both}
+.hero-visual .visual-card{will-change:transform}
+.project-card{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.project-card:hover{transform:translateY(-5px)}
+.project-art{transition:box-shadow .55s cubic-bezier(.2,.8,.2,1),border-color .4s ease}
+.project-card:hover .project-art{box-shadow:0 30px 75px #10233f20;border-color:#b9cbed}
+.project-info h3{transition:color .3s ease}
+.project-card:hover .project-info h3{color:var(--blue)}
+.project-links a{position:relative;transition:color .25s ease,transform .25s ease}
+.project-links a:hover{transform:translateX(3px)}
+.skill-card{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease,border-color .3s ease}
+.skill-card:hover{transform:translateY(-7px);box-shadow:0 22px 48px #10233f12;border-color:#b9cbed}
+.aura-core{overflow:hidden}
+.aura-core:after{content:"";position:absolute;inset:-80% -30%;background:linear-gradient(110deg,transparent 42%,#ffffff20 50%,transparent 58%);transform:translateX(-65%) rotate(15deg);animation:auraScan 4.8s ease-in-out infinite;pointer-events:none}
+.aura-core img{position:relative;z-index:1;filter:drop-shadow(0 0 14px #b7aaff35)}
+.daniel-aura-art:after{background:linear-gradient(125deg,transparent 20%,#a99cff0a 50%,transparent 80%),radial-gradient(circle at 50% 50%,#9c91ff13,transparent 62%)}
+.daniel-aura-art:hover .aura-orbit-one{animation-duration:8s}
+.daniel-aura-art:hover .aura-orbit-two{animation-duration:6s}
+@keyframes premiumRise{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes auraScan{0%,15%{transform:translateX(-75%) rotate(15deg);opacity:0}35%{opacity:1}75%,100%{transform:translateX(75%) rotate(15deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.project-card,.project-art,.skill-card,.project-links a,.aura-core:after{animation:none!important;transition:none!important}.hero-copy .eyebrow,.hero-copy h1,.hero-copy .hero-description{animation:none!important}}
