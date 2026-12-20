@@ -142,12 +142,26 @@ if(window.lucide)window.lucide.createIcons();
  }
 
  const backToTop=document.getElementById('backToTop');
- const updateBackToTop=()=>{if(backToTop)backToTop.classList.toggle('is-hidden',window.scrollY<420)};
+ const updateBackToTop=()=>{if(backToTop)backToTop.classList.toggle('is-visible',window.scrollY>520)};
  if(backToTop){
-  backToTop.classList.add('is-hidden');
   backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
   window.addEventListener('scroll',updateBackToTop,{passive:true});
   updateBackToTop();
+ }
+ const contactDock=document.getElementById('contactDock');
+ const dockToggle=document.getElementById('contactDockToggle');
+ const dockPanel=document.getElementById('contactDockPanel');
+ const setDockOpen=open=>{
+  if(!contactDock||!dockToggle||!dockPanel)return;
+  contactDock.classList.toggle('is-open',open);
+  dockToggle.setAttribute('aria-expanded',String(open));
+  dockToggle.setAttribute('aria-label',open?'Fermer les moyens de contact':'Ouvrir les moyens de contact');
+  dockPanel.setAttribute('aria-hidden',String(!open));
+ };
+ if(contactDock&&dockToggle){
+  dockToggle.addEventListener('click',()=>setDockOpen(!contactDock.classList.contains('is-open')));
+  document.addEventListener('pointerdown',event=>{if(!contactDock.contains(event.target))setDockOpen(false)});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')setDockOpen(false)});
  }
 
  window.addEventListener('load',()=>{if(ScrollTrigger)ScrollTrigger.refresh()},{once:true});
