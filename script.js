@@ -140,5 +140,15 @@ if(window.lucide)window.lucide.createIcons();
   gsap.utils.toArray('.floating-tag').forEach((tag,i)=>gsap.to(tag,{y:i%2?-10:10,duration:3.4+i*.45,repeat:-1,yoyo:true,ease:'sine.inOut'}));
   gsap.utils.toArray('.visual-orbit').forEach((orbit,i)=>gsap.to(orbit,{rotation:360,duration:28+i*9,repeat:-1,ease:'none'}));
  }
+
+ const backToTop=document.getElementById('backToTop');
+ const updateBackToTop=()=>{if(backToTop)backToTop.classList.toggle('is-hidden',window.scrollY<420)};
+ if(backToTop){
+  backToTop.classList.add('is-hidden');
+  backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+  window.addEventListener('scroll',updateBackToTop,{passive:true});
+  updateBackToTop();
+ }
+
  window.addEventListener('load',()=>{if(ScrollTrigger)ScrollTrigger.refresh()},{once:true});
 })();
