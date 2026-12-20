@@ -609,3 +609,87 @@ footer>a:last-child{color:#1758d8}
 @media(prefers-reduced-motion:reduce){
  .portfolio-festive-banner,.portfolio-festive-banner svg{animation:none!important}
 }
+
+
+/* Référence visuelle COMPÉTITION LPELIA — palette et ambiance reprises du code.html */
+:root{color-scheme:light;--bg:#f4f7fb;--ink:#172033;--muted:#697386;--line:#dde4ef;--glass:rgba(255,255,255,.72);--glass-strong:rgba(255,255,255,.9);--blue:#246bfd;--mint:#16845b;--violet:#7b91b5}
+html{background:#f4f7fb}
+body{
+ color:#172033;
+ background:linear-gradient(110deg,rgba(244,247,251,.72),rgba(255,250,250,.68)),
+ url("https://raw.githubusercontent.com/danielservice225-dot/competition_lpelia/main/competition_lpelia/image/christmas-background.png") center 58%/cover fixed no-repeat;
+}
+body:before{opacity:.12;background-image:radial-gradient(rgba(36,107,253,.16) .6px,transparent .6px)}
+.topbar{border-color:#dde4ef;border-radius:12px;background:rgba(255,255,255,.82);box-shadow:0 12px 36px rgba(31,55,90,.1)}
+.topbar:after{background:linear-gradient(110deg,rgba(255,255,255,.38),transparent 35%,transparent 70%,rgba(36,107,253,.04))}
+.brand{color:#10233f}.brand small{color:#697386}
+.brand-mark{border-color:#dde4ef;background:#fff;box-shadow:0 4px 14px rgba(31,55,90,.1)}
+.topbar nav a{color:#526078}.topbar nav a:hover,.topbar nav a.active{color:#1758d8}
+.topbar nav .nav-contact{border-color:#d7e0ee;border-radius:8px;color:#1758d8;background:#edf3ff}
+.nav-contact b{color:#16845b}
+.menu-toggle{border-color:#d8e1ed;background:rgba(255,255,255,.85)}
+.menu-toggle span{background:#10233f}
+.topbar nav{background:rgba(255,255,255,.96)}
+.topbar nav a:hover{background:#edf3ff}
+.hero-bg{background:radial-gradient(ellipse at 75% 45%,rgba(36,107,253,.10),transparent 42%),radial-gradient(ellipse at 88% 72%,rgba(53,189,130,.08),transparent 30%)}
+.hero h1,.section h2{color:#10233f}
+.hero h1 em,.section h2 em{background:linear-gradient(105deg,#10233f 2%,#246bfd 48%,#16845b 92%);background-clip:text;-webkit-background-clip:text}
+.hero-description,.about-copy p,.contact-grid>div>p{color:#596579}
+.role-line{color:#263650}.hero-meta{color:#697386}
+.visual-card{border-color:rgba(204,214,229,.82);border-radius:18px;background:rgba(255,255,255,.68);box-shadow:0 20px 60px rgba(31,55,90,.12),inset 0 1px rgba(255,255,255,.8)}
+.visual-card:before{border-radius:17px;background:linear-gradient(130deg,rgba(255,255,255,.45),transparent 45%,rgba(36,107,253,.035))}
+.visual-top,.visual-bottom{color:#697386}.monogram{color:#10233f;text-shadow:0 12px 35px rgba(16,35,63,.12)}.monogram span,.spark{color:#246bfd}
+.visual-orbit{border-color:rgba(36,107,253,.16)}
+.floating-tag{border-color:rgba(204,214,229,.86);border-radius:12px;background:rgba(255,255,255,.9);box-shadow:0 14px 36px rgba(31,55,90,.12)}
+.floating-tag b{color:#10233f}.floating-tag small{color:#697386}.tag-icon{color:#246bfd;background:#edf3ff}
+.scroll-cue{color:#697386}.scroll-cue i{background:linear-gradient(90deg,#246bfd,transparent)}
+.intro-strip{border-color:rgba(204,214,229,.72);background:rgba(255,255,255,.68)}
+.strip-inner{color:#697386}.strip-separator{color:#16845b}
+.about-copy .lead{color:#10233f}.about-stats{border-color:#dde4ef}.about-stats>div{border-color:#dde4ef}.about-stats strong{color:#246bfd}.about-stats span{color:#697386}
+.section-heading>p,.projects-heading>p{color:#697386}
+.skill-card{border-color:#dde4ef;border-radius:12px;background:rgba(255,255,255,.78);box-shadow:0 10px 30px rgba(31,55,90,.07)}
+.skill-card:hover{border-color:rgba(36,107,253,.32);background:rgba(255,255,255,.96)}
+.skill-number{color:#929aaa}.skill-symbol{border-color:rgba(36,107,253,.12);border-radius:10px;background:#edf3ff;color:#246bfd}
+.skill-card h3{color:#10233f}.skill-card p{color:#697386}
+.skill-tags span,.project-tags span{border-color:#dde4ef;background:#f4f7fb;color:#526078}
+.project-card{border-color:#dde4ef;border-radius:16px;background:rgba(255,255,255,.84);box-shadow:0 18px 50px rgba(31,55,90,.09)}
+.project-card:hover{border-color:rgba(36,107,253,.28);box-shadow:0 22px 58px rgba(31,55,90,.13)}
+.project-info h3{color:#10233f}.project-info p{color:#697386}.project-type{color:#246bfd}.project-links a{color:#1758d8}.project-links a:hover{color:#10233f}
+.project-note{color:#697386}
+.closing-box{border-color:#dde4ef;border-radius:16px;background:radial-gradient(ellipse at 85% 0%,rgba(53,189,130,.10),transparent 40%),rgba(255,255,255,.84);box-shadow:0 20px 55px rgba(31,55,90,.10)}
+.closing-box h2{color:#10233f}
+.contact-links a{border-color:#dde4ef;border-radius:10px;background:rgba(255,255,255,.82);box-shadow:0 8px 24px rgba(31,55,90,.045)}
+.contact-links a:hover{border-color:rgba(36,107,253,.32);background:#fff}
+.contact-links span,.contact-links i{color:#246bfd}.contact-links b{color:#10233f}
+footer{border-color:#dde4ef;color:#697386}footer>a:last-child{color:#1758d8}
+.button.primary,.button.light{color:#fff;background:#246bfd;border-color:#246bfd;box-shadow:0 8px 22px rgba(36,107,253,.16)}
+.button.primary:hover,.button.light:hover{background:#1758d8}
+.button.ghost{color:#10233f;border-color:#ccd6e5;background:rgba(255,255,255,.82)}
+.button.ghost:hover{background:#fff;border-color:#246bfd}
+.portfolio-festive-banner{border:1px solid #d9e3f1;border-radius:999px;background:rgba(255,255,255,.86);color:#1758d8;box-shadow:0 8px 24px rgba(31,55,90,.1)}
+.boot-screen{background:linear-gradient(110deg,rgba(244,247,251,.82),rgba(244,247,251,.72)),url("https://raw.githubusercontent.com/danielservice225-dot/competition_lpelia/main/competition_lpelia/image/christmas-background.png") center 58%/cover no-repeat;color:#172033}
+.boot-frame{border-color:#dde4ef;background:rgba(255,255,255,.9);box-shadow:0 20px 60px rgba(31,55,90,.14)}
+.boot-topline,.boot-brand,.boot-intro-copy h2,.boot-work-card strong{color:#10233f}
+.boot-brand span,.boot-edition,.boot-description,.boot-work-label,.boot-work-number,.boot-work-card small,.boot-progress-copy,.boot-footer-bottom>span{color:#697386}
+.boot-overline,.boot-explore,.boot-skip{color:#246bfd}
+.boot-specialties span,.boot-work-card{border-color:#dde4ef;background:rgba(255,255,255,.78);color:#46546a}
+.boot-specialties svg,.boot-work-card>svg{color:#16845b}
+.boot-footer{border-color:#dde4ef}.boot-progress-track{background:#e5ebf3}.boot-progress-track>span{background:linear-gradient(90deg,#16845b,#246bfd)}
+/* Décor de Noël repris du code.html LPELIA : guirlande + flocons CSS */
+.portfolio-christmas-lights{position:fixed;z-index:45;top:0;left:0;width:100%;height:42px;pointer-events:none;border-top:3px solid rgba(16,35,63,.16)}
+.portfolio-christmas-lights:before{content:"";position:absolute;left:0;right:0;top:-3px;height:8px;background:repeating-linear-gradient(90deg,transparent 0 38px,#10233f 39px 41px,transparent 42px 78px);opacity:.2}
+.portfolio-christmas-lights span{position:absolute;top:8px;width:9px;height:13px;border-radius:0 0 50% 50%;background:#e24b55;box-shadow:0 0 10px rgba(226,75,85,.6);animation:portfolioLightGlow 1.8s ease-in-out infinite alternate}
+.portfolio-christmas-lights span:nth-child(1){left:10%}.portfolio-christmas-lights span:nth-child(2){left:26%;background:#3dba7a;animation-delay:-.4s}.portfolio-christmas-lights span:nth-child(3){left:43%;background:#f0bd3b;animation-delay:-.8s}.portfolio-christmas-lights span:nth-child(4){left:61%;background:#4a84eb;animation-delay:-.2s}.portfolio-christmas-lights span:nth-child(5){left:79%;background:#e24b55;animation-delay:-.6s}.portfolio-christmas-lights span:nth-child(6){left:92%;background:#3dba7a;animation-delay:-1s}
+.portfolio-snow-layer{position:fixed;z-index:3;inset:0;overflow:hidden;pointer-events:none}
+.portfolio-snow-layer span{position:absolute;top:-12px;left:var(--left);width:var(--size);height:var(--size);border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 5px rgba(36,107,253,.2);animation:portfolioSnowFall var(--duration) linear var(--delay) infinite}
+@keyframes portfolioSnowFall{to{transform:translate3d(var(--drift),110vh,0)}}
+@keyframes portfolioLightGlow{from{opacity:.48;filter:brightness(.8)}to{opacity:1;filter:brightness(1.35)}}
+@media(max-width:760px){
+ .topbar{background:rgba(255,255,255,.92);border-color:#dde4ef}
+ .topbar nav{background:rgba(255,255,255,.97);border-color:#dde4ef}
+ .topbar nav a{color:#526078}.topbar nav a:hover{background:#edf3ff}
+ .menu-toggle span{background:#10233f}
+}
+@media(prefers-reduced-motion:reduce){
+ .portfolio-christmas-lights span,.portfolio-snow-layer span{animation:none!important}
+}
