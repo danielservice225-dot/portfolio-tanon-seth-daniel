@@ -12,3 +12,29 @@
 .bon-gaz-shot span{display:block;padding:7px 3px 3px;text-align:center;font-size:10px;color:#53635d}
 .gallery-loading,.gallery-error{grid-column:1/-1;color:#69756f;font-size:12px}
 @media(max-width:650px){.bon-gaz-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bon-gaz-shot img{height:150px}}
+
+
+/* BON GAZ — présentation visuelle premium avec les vrais visuels du projet */
+.project-art.bon-gaz-showcase{min-height:390px;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:0;padding:22px 25px 18px;background:linear-gradient(135deg,#f8fbff 0%,#edf4ff 52%,#e4edfb 100%);border:1px solid #dce7f7}
+.bon-gaz-showcase:before{content:"";position:absolute;z-index:-1;width:310px;height:310px;right:4%;top:12%;border-radius:50%;background:radial-gradient(circle,#c7dcff 0%,#dce9ff 42%,transparent 72%);filter:blur(5px)}
+.bon-gaz-showcase-top,.bon-gaz-showcase-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;color:#8391a6;font-size:8px;font-weight:800;letter-spacing:.16em}
+.bon-gaz-brand{grid-column:1;grid-row:2;align-self:start;width:150px;height:60px;margin-top:25px;padding:5px 9px;border:1px solid #e4ebf5;border-radius:10px;background:#fff;box-shadow:0 8px 24px #10233f0d}
+.bon-gaz-brand img{width:100%;height:100%;display:block;object-fit:contain}
+.bon-gaz-showcase-copy{grid-column:1;grid-row:2;align-self:end;z-index:2;padding-bottom:16px}
+.bon-gaz-kicker{display:block;margin-bottom:12px;color:#2a69d7;font-size:8px;font-weight:800;letter-spacing:.16em}
+.bon-gaz-showcase-copy h4{margin:0;color:#122746;font:800 clamp(27px,3.4vw,43px)/1.04 Manrope,sans-serif;letter-spacing:-.06em}
+.bon-gaz-showcase-copy p{margin:20px 0 0;color:#8996a8;font-size:8px;font-weight:800;letter-spacing:.13em}
+.bon-gaz-cylinder-wrap{grid-column:2;grid-row:2;position:relative;display:grid;place-items:center;min-width:0;overflow:visible}
+.bon-gaz-cylinder{position:relative;z-index:1;width:min(100%,245px);height:300px;object-fit:contain;filter:drop-shadow(0 22px 20px #10233f2c);transform-origin:50% 85%;animation:bonGazCylinderFloat 4.8s ease-in-out infinite}
+.bon-gaz-glow{position:absolute;width:210px;height:210px;border-radius:50%;background:#fff;filter:blur(22px);opacity:.72;animation:bonGazGlow 4.8s ease-in-out infinite}
+.bon-gaz-showcase-foot{align-self:end;padding-top:12px;border-top:1px solid #d9e4f3}
+.bon-gaz-live-dot{width:7px;height:7px;border-radius:50%;background:#2cbd7c;box-shadow:0 0 0 5px #2cbd7c20}
+@keyframes bonGazCylinderFloat{0%,100%{transform:translateY(5px) rotate(-1.5deg)}50%{transform:translateY(-13px) rotate(1.5deg)}}
+@keyframes bonGazGlow{0%,100%{transform:scale(.92);opacity:.48}50%{transform:scale(1.12);opacity:.85}}
+.bon-gaz-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bon-gaz-shot{padding:7px;border-radius:14px;background:linear-gradient(145deg,#fff,#f4f7fb);border-color:#e0e7f0}
+.bon-gaz-shot img{height:190px;object-fit:contain;background:#fff}
+.bon-gaz-shot span{padding:9px 3px 4px;font-size:10px;font-weight:700;letter-spacing:.04em}
+@media(max-width:760px){.project-art.bon-gaz-showcase{min-height:340px;padding:18px}.bon-gaz-brand{width:130px;height:52px;margin-top:18px}.bon-gaz-cylinder{height:260px;width:100%}.bon-gaz-showcase-copy h4{font-size:clamp(27px,7vw,38px)}.bon-gaz-shot img{height:155px}}
+@media(max-width:420px){.project-art.bon-gaz-showcase{min-height:300px;padding:15px}.bon-gaz-brand{width:112px;height:46px}.bon-gaz-cylinder{height:220px}.bon-gaz-showcase-copy p{font-size:7px;letter-spacing:.08em}.bon-gaz-gallery-grid{gap:8px}.bon-gaz-shot img{height:130px}}
+@media(prefers-reduced-motion:reduce){.bon-gaz-cylinder,.bon-gaz-glow{animation:none!important}}
