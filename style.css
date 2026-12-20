@@ -74,7 +74,7 @@
 .aura-orbit-one{inset:4%}
 .aura-orbit-two{inset:15%;border-color:#4de4ef55;animation-direction:reverse;animation-duration:13s}
 .aura-core{position:relative;z-index:2;display:grid;place-items:center;width:43%;aspect-ratio:1;border:1px solid #a99cff88;border-radius:30%;background:linear-gradient(145deg,#26213f,#0c1422);box-shadow:0 0 55px #8c7bff55,0 0 110px #4de4ef20;animation:auraCoreFloat 4.5s ease-in-out infinite}
-.aura-core img{width:78%;height:78%;object-fit:contain;border-radius:22%}
+.aura-core img{position:relative;z-index:2;display:block;width:100%;height:100%;padding:8%;object-fit:contain;border-radius:22%;background:linear-gradient(145deg,#fff 0%,#eef1ff 100%);filter:drop-shadow(0 5px 16px #080a1255)}
 .aura-pulse{position:absolute;z-index:1;width:9px;height:9px;border-radius:50%;background:#55e6bd;box-shadow:0 0 18px #55e6bd;animation:auraPulse 2.8s ease-in-out infinite}
 .aura-pulse-one{top:18%;right:22%}
 .aura-pulse-two{bottom:24%;left:16%;background:#4de4ef;box-shadow:0 0 18px #4de4ef;animation-delay:1.2s}
