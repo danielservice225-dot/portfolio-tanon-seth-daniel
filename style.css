@@ -1078,3 +1078,32 @@ footer>a:last-child{display:inline-flex;align-items:center;gap:8px}
  .floating-action svg{width:19px;height:19px}
 }
 @media(prefers-reduced-motion:reduce){.floating-action{transition:none}.floating-action:hover{transform:none}}
+
+/* PROJECT FLOAT MOTION — subtle ambient lift without fighting pointer tilt */
+.project-list{perspective:1200px}
+.project-card{position:relative;isolation:isolate;will-change:transform}
+.project-card:before{
+ content:"";position:absolute;z-index:-1;inset:12px 5% -14px;
+ border-radius:inherit;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 50%,rgba(77,151,255,.24),transparent 68%);
+ filter:blur(22px);opacity:.45;
+ animation:projectHaloFloat 5.8s ease-in-out infinite alternate;
+}
+.project-card:nth-child(2):before{animation-delay:-1.4s}
+.project-card:nth-child(3):before{animation-delay:-2.8s}
+.project-card:nth-child(4):before{animation-delay:-4.2s}
+.project-art{transform:translateZ(0)}
+.project-art:before{
+ content:"";position:absolute;z-index:1;pointer-events:none;
+ width:42%;height:55%;left:29%;top:22%;
+ border-radius:50%;
+ background:radial-gradient(ellipse,rgba(124,177,255,.12),transparent 70%);
+ filter:blur(18px);
+ animation:projectLightFloat 6.5s ease-in-out infinite alternate;
+}
+.project-card:nth-child(even) .project-art:before{animation-delay:-3.1s}
+@keyframes projectHaloFloat{from{transform:translate3d(0,7px,0) scale(.94);opacity:.25}to{transform:translate3d(0,-7px,0) scale(1.04);opacity:.62}}
+@keyframes projectLightFloat{from{transform:translate3d(-8px,10px,0) scale(.88)}to{transform:translate3d(9px,-12px,0) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){
+ .project-card:before,.project-art:before{animation:none!important}
+}
