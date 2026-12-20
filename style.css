@@ -127,3 +127,6 @@
 .ivoire-brand-lockup small{font-family:"DM Mono",monospace;font-size:9px;font-weight:600;letter-spacing:.2em;color:#52665c}
 .project-art.ivoire{background:radial-gradient(ellipse at 50% 44%,#fff7e8 0%,#f5ead4 55%,#e7d5b6 100%)!important}
 @media(max-width:650px){.ivoire-brand-icon{width:72px;height:72px}.ivoire-brand-icon .material-symbols-outlined{font-size:40px}.ivoire-brand-name{font-size:36px}}
+
+/* Icônes d'interface : SVG Lucide, aucun emoji ni glyphe décoratif utilisé comme icône */
+.tag-icon svg{width:17px;height:17px;stroke-width:2.1}.skill-symbol svg{width:23px;height:23px;stroke-width:1.9}.spark svg{width:21px;height:21px}.christmas-star svg,.closing-snow svg,.closing-stars svg{width:28px;height:28px;stroke-width:1.6}.button svg,.text-link svg,.nav-contact svg,.contact-links i svg,footer>a:last-child svg{width:15px;height:15px;vertical-align:middle;stroke-width:2}.strip-separator svg{width:7px;height:7px;fill:currentColor;stroke-width:0}.footer-mark{display:grid;place-items:center;font:800 13px Manrope,sans-serif;letter-spacing:-.08em}.footer-mark:after{content:"";position:absolute;inset:5px;border:1px solid #246bfd35;border-radius:7px;pointer-events:none}
