@@ -62,6 +62,7 @@ if(window.lucide)window.lucide.createIcons();
     const previous=shots[index-1];
     const at=2.15+(index-1)*1.12;
     introTimeline.to(previous,{autoAlpha:0,scale:1.012,duration:.34,ease:'power2.inOut'},at)
+     .call(()=>{const counter=document.getElementById('filmCounter');if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / 05'},null,at+.28)
      .set(shot,{autoAlpha:1,scale:1.018},at+.28)
      .to(shot,{scale:1,autoAlpha:1,duration:.18},at+.28);
     const image=shot.querySelector('img');
@@ -70,13 +71,28 @@ if(window.lucide)window.lucide.createIcons();
     introTimeline.to(shot.querySelectorAll('.film-shot-caption > *'),{autoAlpha:1,y:0,duration:.34,stagger:.055},at+.62);
    });
    introTimeline.to({}, {duration:.48},7.9);
-  }else{
-   if(shots.length)shots.forEach((shot,index)=>{shot.hidden=index!==0});
+  }else if(reduce){
+   if(shots.length)shots.forEach((shot,index)=>shot.classList.toggle('is-active',index===0));
    const value=document.getElementById('bootProgressValue');
    if(value)value.textContent='100%';
    const meter=document.getElementById('bootProgress');
    if(meter)meter.style.transform='scaleX(1)';
-   introFallback=setTimeout(finishIntro,reduce?1100:5600);
+   introFallback=setTimeout(finishIntro,1100);
+  }else{
+   let index=0;
+   const counter=document.getElementById('filmCounter');
+   const value=document.getElementById('bootProgressValue');
+   const meter=document.getElementById('bootProgress');
+   const showNext=()=>{
+    index=Math.min(index+1,shots.length-1);
+    shots.forEach((shot,i)=>shot.classList.toggle('is-active',i===index));
+    if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / 05';
+    if(value)value.textContent=String(Math.round(index/(shots.length-1)*100)).padStart(2,'0')+'%';
+    if(index<shots.length-1)introFallback=setTimeout(showNext,1050);
+    else introFallback=setTimeout(finishIntro,650);
+   };
+   if(meter){meter.style.transition='transform 5.1s linear';requestAnimationFrame(()=>meter.style.transform='scaleX(1)')}
+   introFallback=setTimeout(showNext,1450);
   }
  }
  const nav=document.getElementById('nav'),toggle=document.getElementById('menuToggle');
