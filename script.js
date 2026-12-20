@@ -22,6 +22,8 @@ if(window.lucide)window.lucide.createIcons();
   if(gsap&&!reduce)gsap.to(boot,{autoAlpha:0,duration:.62,ease:'power3.inOut',onComplete:()=>{boot.hidden=true;boot.setAttribute('aria-hidden','true')}});
   else{boot.hidden=true;boot.setAttribute('aria-hidden','true')}
  };
+ const introExplore=document.querySelector('.boot-explore');
+ if(introExplore)introExplore.addEventListener('click',event=>{event.preventDefault();finishIntro();window.setTimeout(()=>document.querySelector('#projets')?.scrollIntoView({behavior:reduce?'auto':'smooth'}),680)});
  if(boot){
   document.body.classList.add('intro-active');
   boot.setAttribute('aria-hidden','false');
