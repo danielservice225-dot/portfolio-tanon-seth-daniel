@@ -240,17 +240,6 @@ footer>span,footer>a:last-child{font-size:10px}footer>a:last-child{display:flex;
 .boot-skip:hover{border-color:#8cebd1;background:rgba(140,235,209,.16)}
 .boot-skip span{margin-left:8px;color:#8cebd1}
 .boot-screen.is-exiting{display:grid;pointer-events:none;animation:bootScreenOut .55s cubic-bezier(.7,0,.84,0) forwards}
-.lpelia-art{background:radial-gradient(ellipse at 50% 42%,rgba(64,211,185,.19),transparent 58%),linear-gradient(145deg,#102b39,#10192a)}
-.lpelia-showcase{position:relative;width:min(78%,340px);padding:24px 20px 19px;border:1px solid rgba(157,232,218,.3);border-radius:18px;background:linear-gradient(150deg,rgba(13,37,49,.94),rgba(8,19,34,.96));box-shadow:0 24px 60px #0006;transform:rotate(-2deg);transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
-.project-card:hover .lpelia-showcase{transform:rotate(0) translateY(-5px);box-shadow:0 30px 65px #0007}
-.lpelia-top,.lpelia-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#9bb8c5;font-size:7px;font-weight:800;letter-spacing:.13em}
-.lpelia-emblem{width:64px;height:64px;margin:26px auto 13px;display:grid;place-items:center;border:1px solid rgba(140,235,209,.4);border-radius:19px;background:rgba(140,235,209,.1);color:#8cebd1;box-shadow:0 0 32px rgba(140,235,209,.12)}
-.lpelia-emblem svg{width:34px;height:34px;stroke-width:1.5}
-.lpelia-showcase h4{margin:0;text-align:center;color:#f5fbff;font:800 clamp(19px,2.8vw,26px) Manrope;letter-spacing:-.045em}
-.lpelia-showcase h4 em{color:#8cebd1;font-style:normal}
-.lpelia-showcase>p{margin:9px 0 24px;text-align:center;color:#9eb7c5;font-size:7px;font-weight:700;letter-spacing:.12em}
-.lpelia-bottom{padding-top:13px;border-top:1px solid rgba(255,255,255,.1)}
-.lpelia-live{width:7px;height:7px;border-radius:50%;background:#8cebd1;box-shadow:0 0 12px #8cebd1}
 @keyframes bootScreenIn{from{opacity:0}to{opacity:1}}
 @keyframes bootScreenOut{to{opacity:0;visibility:hidden}}
 @keyframes bootOrbit{to{transform:rotate(360deg)}}
@@ -270,7 +259,6 @@ footer>span,footer>a:last-child{font-size:10px}footer>a:last-child{display:flex;
  .boot-footer-bottom{align-items:flex-end}
  .boot-footer-bottom>span{max-width:45%;font-size:7px;line-height:1.5}
  .boot-skip{min-height:40px;padding:0 10px;font-size:8px}
- .lpelia-showcase{width:82%;padding:20px 15px 16px}
 }
 @media(max-width:380px){.boot-main{gap:17px}.boot-terminal{min-height:145px}.boot-terminal-body{min-height:95px}.boot-rings{width:90px;height:90px}.boot-identity h2{font-size:27px}}
 @media(prefers-reduced-motion:reduce){
@@ -421,7 +409,7 @@ body{
  color:var(--ink);
  background:
   linear-gradient(110deg,rgba(244,247,251,.84) 0%,rgba(244,247,251,.74) 48%,rgba(244,247,251,.70) 100%),
-  url("https://raw.githubusercontent.com/danielservice225-dot/competition_lpelia/main/competition_lpelia/image/christmas-background.png") center 58% / cover fixed no-repeat,
+  none,
   #f4f7fb;
 }
 body:before{display:none}
@@ -558,7 +546,7 @@ footer>a:last-child{color:#1758d8}
 /* Intro keeps its choreography but adopts the LPELIA glass-card identity */
 .boot-screen{
  background:linear-gradient(110deg,rgba(244,247,251,.82),rgba(244,247,251,.72)),
- url("https://raw.githubusercontent.com/danielservice225-dot/competition_lpelia/main/competition_lpelia/image/christmas-background.png") center 58% / cover no-repeat;
+ none;
  color:#172033
 }
 .boot-screen:before{opacity:.25;background-image:radial-gradient(rgba(36,107,253,.16) .6px,transparent .6px);background-size:5px 5px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
@@ -611,7 +599,7 @@ footer>a:last-child{color:#1758d8}
 }
 
 
-/* Référence visuelle COMPÉTITION LPELIA — palette et ambiance reprises du code.html */
+/* Portfolio visual foundation — clean editorial palette */
 :root{color-scheme:light;--bg:#f4f7fb;--ink:#172033;--muted:#697386;--line:#dde4ef;--glass:rgba(255,255,255,.72);--glass-strong:rgba(255,255,255,.9);--blue:#246bfd;--mint:#16845b;--violet:#7b91b5}
 html{background:#f4f7fb}
 body{
@@ -667,7 +655,7 @@ footer{border-color:#dde4ef;color:#697386}footer>a:last-child{color:#1758d8}
 .button.ghost{color:#10233f;border-color:#ccd6e5;background:rgba(255,255,255,.82)}
 .button.ghost:hover{background:#fff;border-color:#246bfd}
 .portfolio-festive-banner{border:1px solid #d9e3f1;border-radius:999px;background:rgba(255,255,255,.86);color:#1758d8;box-shadow:0 8px 24px rgba(31,55,90,.1)}
-.boot-screen{background:linear-gradient(110deg,rgba(244,247,251,.82),rgba(244,247,251,.72)),url("https://raw.githubusercontent.com/danielservice225-dot/competition_lpelia/main/competition_lpelia/image/christmas-background.png") center 58%/cover no-repeat;color:#172033}
+.boot-screen{background:linear-gradient(110deg,rgba(244,247,251,.82),rgba(244,247,251,.72)),none;color:#172033}
 .boot-frame{border-color:#dde4ef;background:rgba(255,255,255,.9);box-shadow:0 20px 60px rgba(31,55,90,.14)}
 .boot-topline,.boot-brand,.boot-intro-copy h2,.boot-work-card strong{color:#10233f}
 .boot-brand span,.boot-edition,.boot-description,.boot-work-label,.boot-work-number,.boot-work-card small,.boot-progress-copy,.boot-footer-bottom>span{color:#697386}
