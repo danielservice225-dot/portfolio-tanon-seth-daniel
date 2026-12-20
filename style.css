@@ -88,3 +88,30 @@
 @keyframes auraPulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.4)}}
 @media(max-width:650px){.daniel-aura-art{min-height:300px!important}.aura-interface{width:min(80%,290px)}}
 @media(prefers-reduced-motion:reduce){.aura-orbit,.aura-core,.aura-pulse{animation:none!important}}
+
+
+/* INTRO CINÉMATIQUE — inspiration du CSS fourni, isolée du design existant */
+.portfolio-intro{position:fixed;inset:0;z-index:9999;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:#03060a;color:#d4f3e3;pointer-events:auto;opacity:1;visibility:visible}
+.portfolio-intro.is-leaving{pointer-events:none}
+.portfolio-intro-panel{position:relative;z-index:2;display:flex;align-items:center;background:radial-gradient(ellipse at center,#0b1d16 0%,#03060a 72%);transition:transform 1.05s cubic-bezier(.76,0,.18,1)}
+.portfolio-intro-panel:after{content:"";position:absolute;top:0;bottom:0;width:1px;background:#34ff8f;box-shadow:0 0 20px 3px #34ff8f}
+.portfolio-intro-left{justify-content:flex-end;border-right:1px solid #143523}
+.portfolio-intro-right{justify-content:flex-start}
+.portfolio-intro-left:after{right:0}.portfolio-intro-right:after{left:0}
+.portfolio-intro-panel span{font:800 clamp(2rem,8vw,8rem)/1 "Manrope",sans-serif;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px #34ff8f;white-space:nowrap}
+.portfolio-intro-left span{padding-right:5vw}.portfolio-intro-right span{padding-left:5vw}
+.portfolio-intro-center{position:absolute;z-index:3;left:50%;top:50%;width:min(90vw,520px);display:flex;flex-direction:column;align-items:center;text-align:center;transform:translate(-50%,-50%);transition:opacity .35s ease,transform .5s ease}
+.portfolio-intro-center img{width:66px;height:66px;object-fit:cover;border-radius:18px;border:1px solid #34ff8f;box-shadow:0 0 34px #34ff8f35;margin-bottom:20px}
+.portfolio-intro-kicker{font:700 10px "DM Sans",sans-serif;letter-spacing:.24em;color:#34ff8f}
+.portfolio-intro-center strong{display:block;margin-top:13px;font:800 clamp(15px,2.2vw,22px) "Manrope",sans-serif;letter-spacing:.045em;color:#d4f3e3}
+.portfolio-intro-center strong span{color:#34ff8f}
+.portfolio-intro-progress{width:min(220px,60vw);height:2px;margin-top:25px;overflow:hidden;background:#143523}
+.portfolio-intro-progress i{display:block;width:100%;height:100%;background:#34ff8f;box-shadow:0 0 12px #34ff8f;transform:scaleX(0);transform-origin:left;animation:portfolioIntroLoad 1.05s .12s ease forwards}
+.portfolio-intro-center small{margin-top:11px;color:#6a8a7a;font:600 8px "DM Sans",sans-serif;letter-spacing:.19em}
+.portfolio-intro.is-leaving .portfolio-intro-left{transform:translateX(-101%)}
+.portfolio-intro.is-leaving .portfolio-intro-right{transform:translateX(101%)}
+.portfolio-intro.is-leaving .portfolio-intro-center{opacity:0;transform:translate(-50%,-56%)}
+.portfolio-intro.is-hidden{visibility:hidden;opacity:0;transition:visibility 0s 1.12s,opacity .1s 1.12s}
+@keyframes portfolioIntroLoad{to{transform:scaleX(1)}}
+@media(max-width:600px){.portfolio-intro-panel span{font-size:13vw}.portfolio-intro-center img{width:56px;height:56px}.portfolio-intro-center strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.portfolio-intro{display:none!important}}
