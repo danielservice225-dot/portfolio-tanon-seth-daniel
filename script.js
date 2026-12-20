@@ -21,6 +21,7 @@ if(window.lucide)window.lucide.createIcons();
  };
  if(boot){
   document.body.classList.add('intro-active');
+  boot.setAttribute('aria-hidden','false');
   [main,header,footer].forEach(el=>{if(el)el.inert=true});
   const lines=['Initialisation du noyau visuel…','Chargement des projets et des expériences…','Vérification des modules interactifs…','Synchronisation de l’interface responsive…','Accès autorisé. Bienvenue.'];
   let step=0;
@@ -38,7 +39,14 @@ if(window.lucide)window.lucide.createIcons();
     if(step===lines.length){if(bootReady)bootReady.textContent='SYSTÈME PRÊT · BIENVENUE';if(introTimer)clearInterval(introTimer);window.setTimeout(finishIntro,reduce?180:650)}
    }
   };
-  if(reduce){advance();window.setTimeout(finishIntro,250)}
+  if(reduce){
+   if(bootLog)bootLog.textContent='Accès autorisé. Bienvenue.';
+   if(bootProgress)bootProgress.style.width='100%';
+   if(bootValue)bootValue.textContent='100%';
+   if(bootLabel)bootLabel.textContent='SYSTÈME PRÊT';
+   if(bootReady)bootReady.textContent='SYSTÈME PRÊT · BIENVENUE';
+   window.setTimeout(finishIntro,250)
+  }
   else{introTimer=window.setInterval(advance,560);advance()}
  }
  const nav=document.getElementById('nav'),toggle=document.getElementById('menuToggle');
