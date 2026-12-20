@@ -64,31 +64,6 @@
 @media(prefers-reduced-motion:reduce){.project-art.bon-gaz-showcase .bon-gaz-cylinder-card,.project-art.bon-gaz-showcase .bon-gaz-cylinder{animation:none!important}}
 
 
-/* BON GAZ — galerie éditoriale des 6 captures réelles */
-.bon-gaz-gallery{margin-top:30px;padding-top:24px;border-top:1px solid #e4eaf1}
-.bon-gaz-gallery .gallery-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 17px}
-.bon-gaz-gallery .gallery-heading strong{font:800 17px/1.2 Manrope,sans-serif;color:#112743;letter-spacing:-.025em}
-.bon-gaz-gallery .gallery-heading span{font-size:11px;color:#8793a3}
-.bon-gaz-gallery-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
-.bon-gaz-shot{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-width:0!important;width:100%!important;padding:8px!important;overflow:hidden!important;text-align:left!important;border:1px solid #e4eaf1!important;border-radius:15px!important;background:#fff!important;cursor:zoom-in!important;box-shadow:0 4px 16px #10233f08!important;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important}
-.bon-gaz-shot:hover{transform:translateY(-4px)!important;border-color:#b7cbea!important;box-shadow:0 14px 32px #10233f14!important}
-.bon-gaz-shot img{display:block!important;width:100%!important;height:210px!important;max-height:210px!important;object-fit:contain!important;object-position:center!important;border-radius:9px!important;background:linear-gradient(145deg,#f5f8fc,#fff)!important}
-.bon-gaz-shot-number{position:absolute!important;top:16px!important;left:16px!important;display:grid!important;place-items:center!important;width:27px!important;height:27px!important;border-radius:8px!important;background:#102b4c!important;color:#fff!important;font:700 10px Manrope,sans-serif!important;font-style:normal!important}
-.bon-gaz-shot-meta{display:flex!important;flex-direction:column!important;gap:4px!important;padding:12px 7px 8px!important}
-.bon-gaz-shot-meta b{font:800 12px Manrope,sans-serif!important;color:#142b49!important}
-.bon-gaz-shot-meta small{font-size:10px!important;line-height:1.5!important;color:#778599!important}
-.bon-gaz-gallery .gallery-loading,.bon-gaz-gallery .gallery-error{grid-column:1/-1;color:#69788b;font-size:12px}
-.bon-gaz-lightbox{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:28px;background:#061426eF;backdrop-filter:blur(9px)}
-.bon-gaz-lightbox.is-open{display:flex}
-.bon-gaz-lightbox-panel{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:min(100%,1050px);max-height:100%;width:100%}
-.bon-gaz-lightbox-panel img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 24px 70px #0005}
-.bon-gaz-lightbox-caption{color:#fff;font:700 14px Manrope,sans-serif;text-align:center}
-.bon-gaz-lightbox-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:#fff;font-size:28px;cursor:pointer}
-@media(min-width:1000px){.bon-gaz-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media(max-width:620px){.bon-gaz-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.bon-gaz-shot{padding:5px!important;border-radius:11px!important}.bon-gaz-shot img{height:145px!important;max-height:145px!important}.bon-gaz-shot-meta{padding:9px 4px 5px!important}.bon-gaz-shot-meta b{font-size:10px!important}.bon-gaz-shot-meta small{font-size:9px!important}.bon-gaz-lightbox{padding:14px}}
-@media(prefers-reduced-motion:reduce){.bon-gaz-shot{transition:none!important}}
-
-
 /* DANIEL AURA — identité visuelle de l'assistant IA */
 .daniel-aura-art{position:relative;isolation:isolate;display:flex!important;align-items:center!important;justify-content:center!important;min-height:390px!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 45%,#29244e 0%,#141426 43%,#080a12 100%)!important;border:1px solid #38345c!important}
 .daniel-aura-art:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%)}
