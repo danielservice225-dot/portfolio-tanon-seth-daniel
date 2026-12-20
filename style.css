@@ -1048,3 +1048,33 @@ footer>a:last-child{display:inline-flex;align-items:center;gap:8px}
  .topbar,.button,.skill-card,.project-card,.project-links a,.contact-links a{transition:none!important}
  .skill-card:hover,.project-card:hover,.contact-links a:hover{transform:none}
 }
+
+
+/* Floating quick actions */
+.floating-actions{
+ position:fixed;right:clamp(16px,2.4vw,34px);bottom:clamp(18px,3vh,30px);z-index:1200;
+ display:flex;flex-direction:column;align-items:flex-end;gap:11px;
+}
+.floating-action{
+ display:inline-flex;align-items:center;justify-content:flex-start;gap:11px;
+ min-width:50px;height:50px;padding:0 15px;border:1px solid rgba(255,255,255,.22);
+ border-radius:999px;color:#fff;text-decoration:none;cursor:pointer;
+ box-shadow:0 10px 28px rgba(10,28,52,.2);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ transition:transform .25s ease,box-shadow .25s ease,opacity .25s ease,visibility .25s ease;
+}
+.floating-action svg{width:20px;height:20px;flex:0 0 20px;stroke-width:2}
+.floating-action span{font-size:11px;font-weight:700;letter-spacing:.015em;white-space:nowrap}
+.floating-action:hover{transform:translateY(-3px);box-shadow:0 15px 34px rgba(10,28,52,.25)}
+.floating-whatsapp{background:linear-gradient(135deg,#1dbb70,#0c8d55)}
+.floating-email{background:linear-gradient(135deg,#347cf5,#174fc4)}
+.floating-top{background:linear-gradient(135deg,#203b5f,#10233f);border:1px solid rgba(255,255,255,.16)}
+.floating-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
+.floating-action:focus-visible{outline:3px solid #8cebd1;outline-offset:4px}
+@media(max-width:760px){
+ .floating-actions{right:13px;bottom:max(14px,env(safe-area-inset-bottom));gap:9px}
+ .floating-action{width:48px;height:48px;min-width:48px;padding:0;justify-content:center}
+ .floating-action span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ .floating-action svg{width:19px;height:19px}
+}
+@media(prefers-reduced-motion:reduce){.floating-action{transition:none}.floating-action:hover{transform:none}}
