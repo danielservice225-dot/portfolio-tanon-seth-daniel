@@ -62,7 +62,7 @@ if(window.lucide)window.lucide.createIcons();
     const previous=shots[index-1];
     const at=2.15+(index-1)*1.12;
     introTimeline.to(previous,{autoAlpha:0,scale:1.012,duration:.34,ease:'power2.inOut'},at)
-     .call(()=>{const counter=document.getElementById('filmCounter');if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / 05'},null,at+.28)
+     .call(()=>{const counter=document.getElementById('filmCounter');if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / 04'},null,at+.28)
      .set(shot,{autoAlpha:1,scale:1.018},at+.28)
      .to(shot,{scale:1,autoAlpha:1,duration:.18},at+.28);
     const image=shot.querySelector('img');
@@ -70,7 +70,7 @@ if(window.lucide)window.lucide.createIcons();
     else introTimeline.fromTo(shot.querySelector('.film-type-art'),{scale:1.08,xPercent:3},{scale:1,xPercent:0,duration:.92,ease:'power2.out'},at+.28);
     introTimeline.to(shot.querySelectorAll('.film-shot-caption > *'),{autoAlpha:1,y:0,duration:.34,stagger:.055},at+.62);
    });
-   introTimeline.to({}, {duration:.48},7.9);
+   introTimeline.to({}, {duration:.35},6.15);
   }else if(reduce){
    if(shots.length)shots.forEach((shot,index)=>shot.classList.toggle('is-active',index===0));
    const value=document.getElementById('bootProgressValue');
@@ -86,7 +86,7 @@ if(window.lucide)window.lucide.createIcons();
    const showNext=()=>{
     index=Math.min(index+1,shots.length-1);
     shots.forEach((shot,i)=>shot.classList.toggle('is-active',i===index));
-    if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / 05';
+    if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / 04';
     if(value)value.textContent=String(Math.round(index/(shots.length-1)*100)).padStart(2,'0')+'%';
     if(index<shots.length-1)introFallback=setTimeout(showNext,1050);
     else introFallback=setTimeout(finishIntro,650);
