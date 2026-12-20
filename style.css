@@ -340,3 +340,7 @@ html{scroll-behavior:smooth}
  .project-art:after,.button:before{display:none!important}
  .reveal.visible{animation:none!important}
 }
+
+/* Animate the emphasized second line without changing its wording or markup */
+.hero h1 em{display:inline-block;animation:wordLift .95s var(--motion-out) .14s both}
+@media(prefers-reduced-motion:reduce){.hero h1 em{animation:none!important;transform:none!important;opacity:1!important;filter:none!important}}
