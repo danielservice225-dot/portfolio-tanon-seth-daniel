@@ -69,3 +69,54 @@ if(window.lucide)window.lucide.createIcons();
   if(visual&&hero){hero.addEventListener('pointermove',event=>{const r=hero.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;visual.style.transform='rotateY('+(-8+x*8)+'deg) rotateX('+(3-y*6)+'deg) translateY(-2px)'});hero.addEventListener('pointerleave',()=>visual.style.transform='')}
  }
 })();
+/* Progressive motion enhancements: no external runtime dependency */
+(()=> {
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const title=document.querySelector('.hero h1');
+ if(title&&!reduce&&!title.dataset.motionReady){
+  title.dataset.motionReady='true';
+  const original=title.innerHTML;
+  const lines=[...title.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE||n.nodeName==='BR');
+  let lineIndex=0;
+  const rebuilt=document.createDocumentFragment();
+  title.childNodes.forEach(node=>{
+   if(node.nodeName==='BR'){rebuilt.appendChild(node.cloneNode());lineIndex++;return}
+   if(node.nodeType===Node.TEXT_NODE){
+    const value=node.textContent.trim();
+    if(value){const word=document.createElement('span');word.className='motion-word';const inner=document.createElement('span');inner.textContent=value;word.appendChild(inner);rebuilt.appendChild(word);rebuilt.appendChild(document.createTextNode(' '))}
+   }else rebuilt.appendChild(node.cloneNode(true));
+  });
+  title.replaceChildren(rebuilt);
+  title.setAttribute('aria-label','TANON SETH DANIEL');
+ }
+ if(!finePointer||reduce)return;
+ const addSpotlight=el=>{
+  if(el.dataset.motionSpotlight)return;
+  el.dataset.motionSpotlight='true';
+  el.addEventListener('pointermove',e=>{
+   const r=el.getBoundingClientRect();
+   el.style.setProperty('--pointer-x',((e.clientX-r.left)/r.width*100)+'%');
+   el.style.setProperty('--pointer-y',((e.clientY-r.top)/r.height*100)+'%');
+   el.classList.add('is-pointer-active');
+  },{passive:true});
+  el.addEventListener('pointerleave',()=>el.classList.remove('is-pointer-active'),{passive:true});
+ };
+ document.querySelectorAll('.project-card,.skill-card,.hero-visual').forEach(addSpotlight);
+ document.querySelectorAll('.project-card').forEach(card=>{
+  const art=card.querySelector('.project-art');
+  if(!art)return;
+  card.addEventListener('pointermove',e=>{
+   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   card.style.transform='perspective(1100px) rotateX('+(-y*2.2)+'deg) rotateY('+(x*2.8)+'deg) translateY(-3px)';
+  },{passive:true});
+  card.addEventListener('pointerleave',()=>{card.style.transform=''}, {passive:true});
+ });
+ document.querySelectorAll('.button.primary,.button.light').forEach(button=>{
+  button.addEventListener('pointermove',e=>{
+   const r=button.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+   button.style.transform='translate3d('+Math.max(-5,Math.min(5,x*.08))+'px,'+Math.max(-4,Math.min(4,y*.12))+'px,0)';
+  },{passive:true});
+  button.addEventListener('pointerleave',()=>{button.style.transform=''}, {passive:true});
+ });
+})();
