@@ -1050,35 +1050,56 @@ footer>a:last-child{display:inline-flex;align-items:center;gap:8px}
 }
 
 
-/* Floating quick actions */
-.floating-actions{
- position:fixed;right:clamp(16px,2.4vw,34px);bottom:clamp(18px,3vh,30px);z-index:1200;
- display:flex;flex-direction:column;align-items:flex-end;gap:11px;
-}
-.floating-action{
- display:inline-flex;align-items:center;justify-content:flex-start;gap:11px;
- min-width:50px;height:50px;padding:0 15px;border:1px solid rgba(255,255,255,.22);
- border-radius:999px;color:#fff;text-decoration:none;cursor:pointer;
- box-shadow:0 10px 28px rgba(10,28,52,.2);
- backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
- transition:transform .25s ease,box-shadow .25s ease,opacity .25s ease,visibility .25s ease;
-}
-.floating-action svg{width:20px;height:20px;flex:0 0 20px;stroke-width:2}
-.floating-action span{font-size:11px;font-weight:700;letter-spacing:.015em;white-space:nowrap}
-.floating-action:hover{transform:translateY(-3px);box-shadow:0 15px 34px rgba(10,28,52,.25)}
-.floating-whatsapp{background:linear-gradient(135deg,#1dbb70,#0c8d55)}
-.floating-email{background:linear-gradient(135deg,#347cf5,#174fc4)}
-.floating-top{background:linear-gradient(135deg,#203b5f,#10233f);border:1px solid rgba(255,255,255,.16)}
-.floating-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
-.floating-action:focus-visible{outline:3px solid #8cebd1;outline-offset:4px}
+/* CONTACT DOCK — premium, compact and intentional */
+.contact-dock{position:fixed;right:clamp(18px,3vw,42px);bottom:clamp(18px,3vh,30px);z-index:1200;width:min(330px,calc(100vw - 32px));font-family:inherit}
+.contact-dock-toggle{position:relative;width:100%;min-height:72px;display:flex;align-items:center;gap:13px;padding:12px 16px;border:1px solid rgba(255,255,255,.78);border-radius:17px;background:rgba(13,31,57,.94);color:#fff;text-align:left;box-shadow:0 18px 48px rgba(10,28,52,.23),inset 0 1px rgba(255,255,255,.1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);cursor:pointer;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.contact-dock-toggle:hover{transform:translateY(-3px);box-shadow:0 23px 55px rgba(10,28,52,.28);border-color:rgba(153,190,255,.7)}
+.dock-toggle-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#4e8dff,#2258c5);box-shadow:0 7px 18px rgba(44,105,220,.32)}
+.dock-toggle-icon svg{width:21px;height:21px;stroke-width:1.9}
+.dock-toggle-copy{display:grid;gap:4px;min-width:0}
+.dock-toggle-copy strong{font-size:12px;letter-spacing:-.01em}
+.dock-toggle-copy small{font-size:10px;color:#b8c8df}
+.dock-chevron{width:16px;height:16px;margin-left:auto;color:#a9c7ff;transition:transform .35s ease}
+.dock-status{position:absolute;right:14px;top:12px;width:7px;height:7px;border-radius:50%;background:#55d6a0;box-shadow:0 0 0 4px rgba(85,214,160,.12);animation:dockStatusPulse 2.4s ease-in-out infinite}
+.contact-dock.is-open .dock-chevron{transform:rotate(180deg)}
+.contact-dock-panel{position:absolute;right:0;bottom:calc(100% + 12px);width:100%;padding:13px;border:1px solid rgba(216,227,243,.9);border-radius:17px;background:rgba(255,255,255,.97);box-shadow:0 24px 70px rgba(14,34,62,.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.97);transform-origin:bottom right;transition:opacity .28s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility .28s}
+.contact-dock.is-open .contact-dock-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.dock-panel-heading{display:flex;flex-direction:column;gap:4px;padding:5px 7px 11px}
+.dock-panel-heading>span{font-size:9px;font-weight:800;letter-spacing:.16em;color:#62738c}
+.dock-panel-heading small{font-size:10px;color:#91a0b4}
+.dock-option{display:flex;align-items:center;gap:11px;min-height:61px;padding:9px 10px;border:1px solid transparent;border-radius:11px;color:#172b49;text-decoration:none;transition:background .22s ease,border-color .22s ease,transform .22s ease}
+.dock-option+.dock-option{margin-top:4px}
+.dock-option:hover{transform:translateX(3px);background:#f4f7fc;border-color:#e3eaf4}
+.dock-option-icon{width:37px;height:37px;display:grid;place-items:center;flex:0 0 37px;border-radius:11px}
+.dock-option-icon svg{width:18px;height:18px}
+.dock-option>span:nth-child(2){display:grid;gap:3px}
+.dock-option strong{font-size:12px;font-weight:800}
+.dock-option small{font-size:10px;color:#77869a}
+.dock-option-arrow{width:15px;height:15px;margin-left:auto;color:#8998ac;transition:transform .22s ease,color .22s ease}
+.dock-option:hover .dock-option-arrow{transform:translate(2px,-2px);color:#245ecb}
+.dock-whatsapp .dock-option-icon{background:#e5f8ef;color:#0b9b5a}
+.dock-gmail .dock-option-icon{background:#fff0ed;color:#dc5949}
+.dock-email .dock-option-icon{background:#eaf1ff;color:#2863ce}
+.back-to-top{position:fixed;right:clamp(24px,3.5vw,48px);bottom:clamp(106px,calc(3vh + 88px),120px);z-index:1190;width:43px;height:43px;display:grid;place-items:center;border:1px solid #dce6f4;border-radius:13px;background:rgba(255,255,255,.94);color:#173b70;box-shadow:0 9px 26px rgba(13,35,65,.13);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .25s ease,visibility .25s ease,transform .3s ease,background .2s ease}
+.back-to-top svg{width:18px;height:18px}
+.back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.back-to-top:hover{background:#edf4ff;transform:translateY(-3px)}
+.contact-dock-toggle:focus-visible,.dock-option:focus-visible,.back-to-top:focus-visible{outline:3px solid #78aaff;outline-offset:4px}
+@keyframes dockStatusPulse{0%,100%{box-shadow:0 0 0 4px rgba(85,214,160,.12)}50%{box-shadow:0 0 0 7px rgba(85,214,160,.04)}}
 @media(max-width:760px){
- .floating-actions{right:13px;bottom:max(14px,env(safe-area-inset-bottom));gap:9px}
- .floating-action{width:48px;height:48px;min-width:48px;padding:0;justify-content:center}
- .floating-action span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
- .floating-action svg{width:19px;height:19px}
+ .contact-dock{right:14px;bottom:max(14px,env(safe-area-inset-bottom));width:min(306px,calc(100vw - 28px))}
+ .contact-dock-toggle{min-height:64px;padding:10px 13px;border-radius:15px}
+ .dock-toggle-icon{width:39px;height:39px;flex-basis:39px}
+ .dock-toggle-copy strong{font-size:11px}
+ .dock-toggle-copy small{font-size:9px}
+ .contact-dock-panel{bottom:calc(100% + 9px);padding:10px}
+ .back-to-top{right:19px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 78px);width:39px;height:39px}
 }
-@media(prefers-reduced-motion:reduce){.floating-action{transition:none}.floating-action:hover{transform:none}}
-
+@media(prefers-reduced-motion:reduce){
+ .contact-dock-toggle,.contact-dock-panel,.dock-option,.dock-option-arrow,.back-to-top{transition:none!important}
+ .dock-status{animation:none}
+ .contact-dock-toggle:hover,.dock-option:hover,.back-to-top:hover{transform:none}
+}
 /* PROJECT FLOAT MOTION — subtle ambient lift without fighting pointer tilt */
 .project-list{perspective:1200px}
 .project-card{position:relative;isolation:isolate;will-change:transform}
