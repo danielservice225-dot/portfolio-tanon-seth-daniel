@@ -87,3 +87,29 @@
 @media(min-width:1000px){.bon-gaz-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:620px){.bon-gaz-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.bon-gaz-shot{padding:5px!important;border-radius:11px!important}.bon-gaz-shot img{height:145px!important;max-height:145px!important}.bon-gaz-shot-meta{padding:9px 4px 5px!important}.bon-gaz-shot-meta b{font-size:10px!important}.bon-gaz-shot-meta small{font-size:9px!important}.bon-gaz-lightbox{padding:14px}}
 @media(prefers-reduced-motion:reduce){.bon-gaz-shot{transition:none!important}}
+
+
+/* DANIEL AURA — identité visuelle de l'assistant IA */
+.daniel-aura-art{position:relative;isolation:isolate;display:flex!important;align-items:center!important;justify-content:center!important;min-height:390px!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 45%,#29244e 0%,#141426 43%,#080a12 100%)!important;border:1px solid #38345c!important}
+.daniel-aura-art:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%)}
+.daniel-aura-art .art-label{position:absolute;top:22px;left:24px;color:#b8b1e8!important;letter-spacing:.16em}
+.daniel-aura-art .art-index{color:#ffffff70!important}
+.aura-interface{position:relative;display:flex;align-items:center;justify-content:center;width:min(82%,360px);aspect-ratio:1/1}
+.aura-orbit{position:absolute;border:1px solid #9b8cff55;border-radius:50%;animation:auraOrbit 18s linear infinite}
+.aura-orbit-one{inset:4%}
+.aura-orbit-two{inset:15%;border-color:#4de4ef55;animation-direction:reverse;animation-duration:13s}
+.aura-core{position:relative;z-index:2;display:grid;place-items:center;width:43%;aspect-ratio:1;border:1px solid #a99cff88;border-radius:30%;background:linear-gradient(145deg,#26213f,#0c1422);box-shadow:0 0 55px #8c7bff55,0 0 110px #4de4ef20;animation:auraCoreFloat 4.5s ease-in-out infinite}
+.aura-core img{width:78%;height:78%;object-fit:contain;border-radius:22%}
+.aura-pulse{position:absolute;z-index:1;width:9px;height:9px;border-radius:50%;background:#55e6bd;box-shadow:0 0 18px #55e6bd;animation:auraPulse 2.8s ease-in-out infinite}
+.aura-pulse-one{top:18%;right:22%}
+.aura-pulse-two{bottom:24%;left:16%;background:#4de4ef;box-shadow:0 0 18px #4de4ef;animation-delay:1.2s}
+.aura-caption{position:absolute;bottom:2%;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.aura-caption small{color:#8d8aaa;font-size:8px;font-weight:800;letter-spacing:.2em}
+.aura-caption strong{color:#fff;font:800 clamp(18px,2.2vw,26px) Manrope,sans-serif;letter-spacing:.08em}
+.aura-caption strong em{color:#9c91ff;font-style:normal}
+.aura-caption>span{color:#7e849b;font-size:7px;font-weight:700;letter-spacing:.16em}
+@keyframes auraOrbit{to{transform:rotate(360deg)}}
+@keyframes auraCoreFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.025)}}
+@keyframes auraPulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.4)}}
+@media(max-width:650px){.daniel-aura-art{min-height:300px!important}.aura-interface{width:min(80%,290px)}}
+@media(prefers-reduced-motion:reduce){.aura-orbit,.aura-core,.aura-pulse{animation:none!important}}
