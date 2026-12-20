@@ -405,3 +405,28 @@ html{scroll-behavior:smooth}
  .boot-progress-track>span{transform:scaleX(1)!important}
  .project-card,.visual-card,.floating-tag,.visual-orbit{will-change:auto!important}
 }
+
+
+/* Three.js hero sculpture: real-time GPU scene, layered behind the identity card */
+.hero-visual{isolation:isolate}
+.hero-canvas{
+ position:absolute;z-index:1;inset:0;display:grid;place-items:center;
+ width:100%;height:100%;overflow:visible;pointer-events:none;
+ opacity:.96;contain:layout paint;
+}
+.hero-webgl-canvas{display:block;width:100%;height:100%;pointer-events:none}
+.visual-card{z-index:3}
+.visual-orbit{z-index:0;pointer-events:none}
+.floating-tag{z-index:4}
+.hero-canvas:after{
+ content:"";position:absolute;inset:12%;pointer-events:none;border-radius:50%;
+ background:radial-gradient(ellipse,rgba(87,170,175,.10),rgba(89,130,205,.055) 36%,transparent 72%);
+ filter:blur(24px);z-index:-1
+}
+@media(max-width:760px){
+ .hero-canvas{inset:1% -5%;opacity:.78}
+ .hero-webgl-canvas{max-height:430px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-canvas{opacity:.5}
+}
