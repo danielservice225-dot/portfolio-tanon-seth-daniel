@@ -17,3 +17,17 @@ if(window.lucide)window.lucide.createIcons();const snow=document.getElementById(
  window.setTimeout(close,1550);
  window.addEventListener('keydown',e=>{if(e.key==='Escape')close()},{once:true});
 })();
+
+/* Barre de progression de lecture — légère et compatible mobile */
+(()=>{
+ const bar=document.getElementById('scrollProgress');
+ if(!bar)return;
+ const update=()=>{
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  const ratio=max>0?window.scrollY/max:0;
+  bar.style.width=(Math.min(1,Math.max(0,ratio))*100)+'%';
+ };
+ window.addEventListener('scroll',update,{passive:true});
+ window.addEventListener('resize',update,{passive:true});
+ update();
+})();
