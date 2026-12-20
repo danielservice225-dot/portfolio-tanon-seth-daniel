@@ -55,18 +55,21 @@ if(window.lucide)window.lucide.createIcons();
     .to(shots[0],{scale:1,autoAlpha:1,duration:.25},'-=.35')
     .to(shots[0].querySelector('img'),{scale:1,xPercent:0,duration:1.25,ease:'power2.out'},'<')
     .to(shots[0].querySelectorAll('.film-shot-caption > *'),{autoAlpha:1,y:0,duration:.36,stagger:.07},'-=.82')
-    .to('#bootProgress',{scaleX:1,duration:6.1,ease:'none'},'-=.2')
-    .to(meter,{value:100,duration:6.1,ease:'none',onUpdate(){const value=document.getElementById('bootProgressValue');if(value)value.textContent=String(Math.round(this.targets()[0].value)).padStart(2,'0')+'%'}},'<');
+    .to('#bootProgress',{scaleX:1,duration:6.15,ease:'none'},1.65)
+    .to(meter,{value:100,duration:6.15,ease:'none',onUpdate(){const value=document.getElementById('bootProgressValue');if(value)value.textContent=String(Math.round(this.targets()[0].value)).padStart(2,'0')+'%'}},1.65);
    shots.forEach((shot,index)=>{
     if(index===0)return;
     const previous=shots[index-1];
-    introTimeline.to(previous,{autoAlpha:0,scale:1.012,duration:.34,ease:'power2.inOut'},'+=.48')
-     .set(shot,{autoAlpha:1,scale:1.018})
-     .to(shot,{scale:1,autoAlpha:1,duration:.22},'<')
-     .fromTo(shot.querySelector('img'),{scale:1.13,xPercent:index%2?3:-3},{scale:1,xPercent:0,duration:.92,ease:'power2.out'},'<')
-     .to(shot.querySelectorAll('.film-shot-caption > *'),{autoAlpha:1,y:0,duration:.34,stagger:.055},'-=.62');
+    const at=2.15+(index-1)*1.12;
+    introTimeline.to(previous,{autoAlpha:0,scale:1.012,duration:.34,ease:'power2.inOut'},at)
+     .set(shot,{autoAlpha:1,scale:1.018},at+.28)
+     .to(shot,{scale:1,autoAlpha:1,duration:.18},at+.28);
+    const image=shot.querySelector('img');
+    if(image)introTimeline.fromTo(image,{scale:1.13,xPercent:index%2?3:-3},{scale:1,xPercent:0,duration:.92,ease:'power2.out'},at+.28);
+    else introTimeline.fromTo(shot.querySelector('.film-type-art'),{scale:1.08,xPercent:3},{scale:1,xPercent:0,duration:.92,ease:'power2.out'},at+.28);
+    introTimeline.to(shot.querySelectorAll('.film-shot-caption > *'),{autoAlpha:1,y:0,duration:.34,stagger:.055},at+.62);
    });
-   introTimeline.to({}, {duration:.42});
+   introTimeline.to({}, {duration:.48},7.9);
   }else{
    if(shots.length)shots.forEach((shot,index)=>{shot.hidden=index!==0});
    const value=document.getElementById('bootProgressValue');
